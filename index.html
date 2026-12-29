@@ -31,8 +31,14 @@ p{margin:0;max-width:62ch}
 :focus-visible{outline:3px solid #1b6bff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1169397102752772');
+fbq('track','PageView');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1169397102752772&ev=PageView&noscript=1"></noscript>
 
 <style>
 .top{background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 16px}
@@ -212,7 +218,7 @@ footer{padding:26px 18px;text-align:center;font-size:14px;color:var(--soft)}foot
 .bar div{line-height:1.2;font-size:15px}.bar b{display:block;font-size:20px}.bar .btn{min-height:50px;padding:8px 20px;font-size:17px;box-shadow:none}
 </style>
 <section class="band red end"><div class="in"><h2>Lave o carro no fim de semana e termine com brilho</h2><p class="lead">Escolha a quantidade, marque o dia e pague só quando receber.</p><a class="btn" href="#kits">Ver os kits</a></div></section>
-<footer><p>Página de revendedor afiliado da Resina Extreme. Agendamento, entrega e cobrança feitos pela Logzz. Os resultados variam conforme o estado da pintura e a aplicação.</p></footer>
+<footer><p>Página de revendedor afiliado da Resina Extreme. Agendamento, entrega e cobrança feitos pela Logzz. Os resultados variam conforme o estado da pintura e a aplicação.</p><p style="margin-top:8px">Esta página usa o Pixel do Meta para medir visitas e cliques dos anúncios.</p></footer>
 <div class="bar"><div><b id="bp"></b><span id="bk"></span></div><a class="btn" id="bb">Agendar entrega</a></div>
 
 <script>
@@ -242,6 +248,14 @@ $('cl').innerHTML=all.map(c=>`<option value="${c}">`).join('');
 $('cf').onsubmit=e=>{e.preventDefault();const q=N($('cidade').value);if(!q){$('res').textContent='Digite o nome da sua cidade.';return}
  const m=all.find(c=>N(c)===q||N(c.slice(0,-5))===q);
  $('res').textContent=m?`Sim, atendemos ${m}. O dia da entrega você confirma no agendamento, pelo seu endereço.`:'Essa cidade não está na nossa lista. Chame no WhatsApp ou confira pelo seu CEP na tela de agendamento.'};
+
+// Pixel do Meta: ver os kits, clicar em agendar e chamar no WhatsApp
+const ev=(n,d)=>window.fbq&&fbq('track',n,d);
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+ const k=K.find(k=>a.href===L+k.u);
+ if(k)ev('InitiateCheckout',{content_name:'Resina Extreme - '+un(k.n),content_ids:['resina-'+k.n],content_type:'product',num_items:k.n,value:k.p,currency:'BRL'});
+ else if(a.href.includes('wa.me'))ev('Contact',{content_name:'WhatsApp Resina Extreme'})});
+new IntersectionObserver((x,o)=>{if(x.some(i=>i.isIntersecting)){o.disconnect();ev('ViewContent',{content_name:'Kits Resina Extreme',content_category:'Kits'})}},{threshold:.1}).observe($('kits'));
 
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>$(b.dataset.g).scrollBy({left:b.dataset.d*320,behavior:'smooth'}));
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('vid').removeAttribute('autoplay');$('vid').pause()}
