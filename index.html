@@ -68,7 +68,7 @@ li.ok::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-
 
 <style>
 .city .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
-.city{padding-block:34px}
+.city{padding-block:26px;background:var(--yel)}.city .lead{font-size:17px;margin-top:6px}.city .btn{background:var(--ink);color:#fff}
 .city h2{font-size:clamp(23px,3.2vw,32px)}
 .city form{display:flex;gap:10px}
 .city input{flex:1;min-height:54px;border:0;border-radius:10px;padding:0 16px;font:600 17px Barlow,Arial,sans-serif;color:var(--ink);background:#fff}
@@ -76,42 +76,37 @@ li.ok::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-
 #res{margin-top:12px;font-weight:700;min-height:26px}
 @media(max-width:760px){.city .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band red city"><div class="in">
+<section class="band city"><div class="in">
   <div><h2>Entrega na sua cidade?</h2><p class="lead">Atendemos regiões de 13 estados, com entrega em até 24 horas nas cidades atendidas.</p></div>
   <div><form id="cf"><input id="cidade" list="cl" autocomplete="address-level2" placeholder="Digite sua cidade" aria-label="Sua cidade"><datalist id="cl"></datalist><button class="btn">Conferir</button></form><p id="res" role="status"></p></div>
 </div></section>
 
 <style>
-.does .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
-.does video{width:100%;border-radius:14px;background:#222;aspect-ratio:4/5;object-fit:cover}
-dl{margin:26px 0 0;display:grid;gap:18px}dt{font:800 20px/1.25 Barlow,Arial,sans-serif}dd{margin:3px 0 0;color:var(--soft)}
-.cap{font-size:14px;color:var(--soft);margin-top:8px}
-@media(max-width:760px){.does .in{grid-template-columns:minmax(0,1fr)}.does .v{max-width:420px}}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0 10px}
+.who b{margin-right:6px;font-size:18px}
+.who button{min-width:52px;min-height:48px;padding:0 16px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;font:800 18px Barlow,Arial;cursor:pointer}
+.who button[aria-pressed=true]{background:#fff;color:var(--red)}
+#dica{font-weight:700;min-height:52px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.kit{background:var(--label);color:var(--ink);border-radius:14px;padding:0 18px 20px;display:flex;flex-direction:column;position:relative;border:4px solid transparent}
+.kit.on{border-color:var(--yel)}
+.tag{align-self:flex-start;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:0 0 8px 8px;min-height:30px}
+.tag:empty{visibility:hidden}
+.bot{display:flex;justify-content:center;align-items:flex-end;height:172px;margin:12px 0}
+.bot img{height:166px;width:auto;margin:0 calc(var(--d)*-1px)}
+.kit h3{font-size:22px}
+.price{font:400 36px/1.1 "Alfa Slab One",Rockwell,serif;color:var(--red);margin:4px 0 2px;white-space:nowrap}
+.kit p{font-size:16px;color:var(--soft)}.kit .save{color:var(--ink);font-weight:800;min-height:24px}
+.kit .btn{width:100%;margin-top:16px}
+@media(max-width:900px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#cards{grid-template-columns:minmax(0,1fr)}.kit{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px}.tag{grid-column:1/-1;justify-self:start}.tag:empty{display:block;min-height:14px;padding:0}.bot{grid-row:2/6;height:138px;margin:12px 0 0;align-self:center}.bot img{height:112px;margin:0 calc(var(--m)*-1px)}.kit h3{margin-top:12px}.price{font-size:26px}.kit .btn{grid-column:1/-1}}
 </style>
-<section class="band does"><div class="in">
-  <div class="v"><video id="vid" src="img/brilho.mp4" poster="img/brilho.jpg" muted loop playsinline autoplay controls aria-label="Resina Extreme sendo usada e o brilho na lataria"></video><p class="cap">Imagens fornecidas pelo fabricante.</p></div>
-  <div><h2>O que muda na pintura depois da aplicação</h2>
-  <dl>
-    <div><dt>A cor fica mais viva</dt><dd>Mais profundidade e brilho em qualquer cor, do branco ao preto.</dd></div>
-    <div><dt>A água escorre</dt><dd>O efeito repelente dificulta que a sujeira grude, e a próxima lavagem fica mais fácil.</dd></div>
-    <div><dt>A pintura ganha uma película</dt><dd>Ela ajuda a proteger contra sol, chuva e poeira por 1 a 2 meses, conforme o uso.</dd></div>
-    <div><dt>Serve para o que você tem na garagem</dt><dd>Carro, moto e até caminhão.</dd></div>
-  </dl></div>
-</div></section>
-
-<style>
-.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
-.steps li{border-top:4px solid var(--yel);padding-top:14px}.steps p{margin-top:6px;color:#e7d9d6}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}}
-</style>
-<section class="band dark"><div class="in">
-  <h2>Quatro passos, sem máquina e sem polidor</h2>
-  <ol class="steps">
-    <li><h3>Lave</h3><p>Tire toda a sujeira da lataria.</p></li>
-    <li><h3>Borrife</h3><p>Com o carro ainda molhado, espalhe a resina por toda a pintura.</p></li>
-    <li><h3>Seque</h3><p>Espere alguns minutos e passe uma toalha de microfibra.</p></li>
-    <li><h3>Lustre</h3><p>Finalize com outra microfibra seca, e o brilho aparece.</p></li>
-  </ol>
+<section class="band red" id="kits"><div class="in">
+  <h2>Escolha seu kit e agende a entrega</h2>
+  <p class="lead">Frete grátis em todos. O botão abre a tela da Logzz, onde você coloca seus dados e marca o dia.</p>
+  <div class="who" role="group" aria-label="Quantos veículos você tem"><b>Quantos veículos você quer cuidar?</b><span id="vs" style="display:flex;gap:8px"></span></div>
+  <p id="dica" role="status"></p>
+  <div id="cards"></div>
 </div></section>
 
 <style>
@@ -144,31 +139,36 @@ dl{margin:26px 0 0;display:grid;gap:18px}dt{font:800 20px/1.25 Barlow,Arial,sans
 </div></section>
 
 <style>
-.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0 10px}
-.who b{margin-right:6px;font-size:18px}
-.who button{min-width:52px;min-height:48px;padding:0 16px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;font:800 18px Barlow,Arial;cursor:pointer}
-.who button[aria-pressed=true]{background:#fff;color:var(--red)}
-#dica{font-weight:700;min-height:52px}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
-.kit{background:var(--label);color:var(--ink);border-radius:14px;padding:0 18px 20px;display:flex;flex-direction:column;position:relative;border:4px solid transparent}
-.kit.on{border-color:var(--yel)}
-.tag{align-self:flex-start;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:0 0 8px 8px;min-height:30px}
-.tag:empty{visibility:hidden}
-.bot{display:flex;justify-content:center;align-items:flex-end;height:172px;margin:12px 0}
-.bot img{height:166px;width:auto;margin:0 calc(var(--d)*-1px)}
-.kit h3{font-size:22px}
-.price{font:400 36px/1.1 "Alfa Slab One",Rockwell,serif;color:var(--red);margin:4px 0 2px;white-space:nowrap}
-.kit p{font-size:16px;color:var(--soft)}.kit .save{color:var(--ink);font-weight:800;min-height:24px}
-.kit .btn{width:100%;margin-top:16px}
-@media(max-width:900px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#cards{grid-template-columns:minmax(0,1fr)}.kit{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px}.tag{grid-column:1/-1;justify-self:start}.tag:empty{display:block;min-height:14px;padding:0}.bot{grid-row:2/6;height:138px;margin:12px 0 0;align-self:center}.bot img{height:112px;margin:0 calc(var(--m)*-1px)}.kit h3{margin-top:12px}.price{font-size:26px}.kit .btn{grid-column:1/-1}}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.steps li{border-top:4px solid var(--yel);padding-top:14px}.steps p{margin-top:6px;color:#e7d9d6}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}}
 </style>
-<section class="band red" id="kits"><div class="in">
-  <h2>Escolha seu kit e agende a entrega</h2>
-  <p class="lead">Frete grátis em todos. O botão abre a tela da Logzz, onde você coloca seus dados e marca o dia.</p>
-  <div class="who" role="group" aria-label="Quantos veículos você tem"><b>Quantos veículos você quer cuidar?</b><span id="vs" style="display:flex;gap:8px"></span></div>
-  <p id="dica" role="status"></p>
-  <div id="cards"></div>
+<section class="band dark"><div class="in">
+  <h2>Quatro passos, sem máquina e sem polidor</h2>
+  <ol class="steps">
+    <li><h3>Lave</h3><p>Tire toda a sujeira da lataria.</p></li>
+    <li><h3>Borrife</h3><p>Com o carro ainda molhado, espalhe a resina por toda a pintura.</p></li>
+    <li><h3>Seque</h3><p>Espere alguns minutos e passe uma toalha de microfibra.</p></li>
+    <li><h3>Lustre</h3><p>Finalize com outra microfibra seca, e o brilho aparece.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.does .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
+.does video{width:100%;border-radius:14px;background:#222;aspect-ratio:4/5;object-fit:cover}
+dl{margin:26px 0 0;display:grid;gap:18px}dt{font:800 20px/1.25 Barlow,Arial,sans-serif}dd{margin:3px 0 0;color:var(--soft)}
+.cap{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:760px){.does .in{grid-template-columns:minmax(0,1fr)}.does .v{max-width:420px}}
+</style>
+<section class="band does"><div class="in">
+  <div class="v"><video id="vid" src="img/brilho.mp4" poster="img/brilho.jpg" muted loop playsinline autoplay controls aria-label="Resina Extreme sendo usada e o brilho na lataria"></video><p class="cap">Imagens fornecidas pelo fabricante.</p></div>
+  <div><h2>O que muda na pintura depois da aplicação</h2>
+  <dl>
+    <div><dt>A cor fica mais viva</dt><dd>Mais profundidade e brilho em qualquer cor, do branco ao preto.</dd></div>
+    <div><dt>A água escorre</dt><dd>O efeito repelente dificulta que a sujeira grude, e a próxima lavagem fica mais fácil.</dd></div>
+    <div><dt>A pintura ganha uma película</dt><dd>Ela ajuda a proteger contra sol, chuva e poeira por 1 a 2 meses, conforme o uso.</dd></div>
+    <div><dt>Serve para o que você tem na garagem</dt><dd>Carro, moto e até caminhão.</dd></div>
+  </dl></div>
 </div></section>
 
 <style>
@@ -179,7 +179,7 @@ dl{margin:26px 0 0;display:grid;gap:18px}dt{font:800 20px/1.25 Barlow,Arial,sans
 .no li{padding-left:30px;position:relative}.no li::before{content:"✕";position:absolute;left:4px;font-weight:800;color:var(--red)}
 @media(max-width:760px){.flow,.truth{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band"><div class="in">
+<section class="band" style="background:#fff"><div class="in">
   <h2>Como funciona o pagamento na entrega</h2>
   <ol class="flow">
     <li><h3>Você agenda</h3><p>Preenche nome, CPF, telefone e endereço, e escolhe o dia. Nenhum cartão é pedido.</p></li>
